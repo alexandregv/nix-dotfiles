@@ -1,0 +1,95 @@
+config_version = 20
+
+[accessibility]
+ui_scale = 0.7
+
+[bar.default]
+background_opacity = 0.6
+start = [ "launcher", "clipboard", "wallpaper", "workspaces" ]
+center = [ "media", "notifications", "text_2", "clock" ]
+end = [ "group:g3", "group:g2", "control-center", "group:g1" ]
+layer = "overlay"
+margin_ends = 200
+radius = 6
+reserve_space = false
+smart_auto_hide = true
+
+[[bar.default.capsule_group]]
+id = "g1"
+enabled = true
+fill = "surface_container"
+members = [ "settings", "session" ]
+opacity = 1.0
+padding = 6.0
+
+[[bar.default.capsule_group]]
+id = "g2"
+enabled = true
+fill = "surface_container"
+members = [ "volume", "brightness", "battery" ]
+opacity = 1.0
+padding = 6.0
+
+[[bar.default.capsule_group]]
+id = "g3"
+enabled = true
+fill = "surface_container"
+members = [ "network", "bluetooth" ]
+opacity = 1.0
+padding = 6.0
+
+[dock]
+smart_auto_hide = true
+
+[location]
+address = "Paris, France"
+
+[lockscreen]
+transition = []
+
+[shell]
+avatar_path = "/home/reach/Pictures/ProfilePictures/reach_rounded.png"
+clipboard_auto_paste = "off"
+font_family = "TX\\-02 Berkeley Mono"
+lang = "en"
+
+[shell.screenshot]
+directory = "~/Pictures/Screenshots"
+remember_last_region = false
+
+[theme]
+builtin = "Tokyo-Night"
+community_palette = "Tokyo Night Storm"
+mode = "dark"
+source = "community"
+wallpaper_scheme = "m3-content"
+
+[wallpaper]
+transition = []
+
+[widget.brightness]
+enabled = false
+
+[widget.clock]
+format = "{:%H:%M:%S}"
+
+[widget.media]
+enabled = false
+hide_when_no_media = true
+
+[widget.network]
+show_label = false
+show_vpn_label = true
+vpn_status = "both"
+
+[widget.text_2]
+enabled = false
+text = " "
+type = "text"
+
+[widget.tray]
+drawer = true
+enabled = false
+
+[widget.wallpaper]
+enabled = false

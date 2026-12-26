@@ -74,6 +74,7 @@
     "hypr/hyprland.lua".source = dotfiles/.config/hypr/hyprland.lua;
     "hypr/monitors.lua".source = dotfiles/.config/hypr/monitors.lua;
     "hypr/workspaces.lua".source = dotfiles/.config/hypr/workspaces.lua;
+    "noctalia/settings.toml".source = dotfiles/.config/noctalia/settings.toml;
     # Live symlink, so vim.pack can write its lockfile
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/nvim";
   };
