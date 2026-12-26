@@ -16,9 +16,17 @@ selected=$(nmcli -t -f NAME,TYPE con show | \
 conn_name="${selected#* }"
 
 if nmcli -t -f NAME con show --active | grep -Fxq "$conn_name"; then
-  nmcli con down "$conn_name"
+  action="down"
 else
-  nmcli con up "$conn_name"
+  action="up"
 fi
 
-tmux refresh-client -S
+if [[ -z "$TMUX" ]]; then
+  nmcli con "$action" "$conn_name"
+else
+  tmux display-popup -E -w 60% -h 40% -T " vpn: $action $conn_name " -- "$BASH" -c "
+    nmcli con $action ${conn_name@Q}
+    tmux refresh-client -S
+    read -rsn1 -p 'Press any key to close'
+  " || true
+fi
