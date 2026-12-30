@@ -77,6 +77,7 @@
     "noctalia/settings.toml".source = dotfiles/.config/noctalia/settings.toml;
     # Live symlink, so vim.pack can write its lockfile
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/nvim";
+    "meteor/config.json".source = dotfiles/.config/meteor/config.json;
   };
 
   # Home Manager can also manage your environment variables through

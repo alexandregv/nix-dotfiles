@@ -55,6 +55,21 @@
               configureFlags = map (f: if f == "--enable-sixel" then "--enable-images" else f) old.configureFlags;
               doInstallCheck = false;
             });
+
+            # nixpkgs(-unstable) has v0.31.0
+            meteor-git = prev.meteor-git.overrideAttrs {
+              version = "0.33.0";
+              src = final.fetchFromGitHub {
+                owner = "stefanlogue";
+                repo = "meteor";
+                rev = "v0.33.0";
+                hash = "sha256-Gk43BLTBmzHHRKDp4VJHBE8D0Sijn23Dv845HsyTG+0=";
+              };
+              vendorHash = "sha256-llVRCR3JuISs/wORlW/+76UoaesVR6EUUrd2BwPohrY=";
+              ldflags = [ "-s" "-w" "-X main.version=0.33.0" ];
+              nativeCheckInputs = [ final.gitMinimal ];
+            };
+
           })
         ];
       };

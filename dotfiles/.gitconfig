@@ -1,5 +1,6 @@
 [core]
 	pager = delta
+	editor = meteor -e
 
 [delta]
 	syntax-theme = ansi
