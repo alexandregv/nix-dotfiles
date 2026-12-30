@@ -72,12 +72,13 @@
     "bat/config".source = dotfiles/.config/bat/config;
     "herdr/config.toml".source = dotfiles/.config/herdr/config.toml;
     "hypr/hyprland.lua".source = dotfiles/.config/hypr/hyprland.lua;
-    "hypr/monitors.lua".source = dotfiles/.config/hypr/monitors.lua;
-    "hypr/workspaces.lua".source = dotfiles/.config/hypr/workspaces.lua;
-    "noctalia/settings.toml".source = dotfiles/.config/noctalia/settings.toml;
-    # Live symlink, so vim.pack can write its lockfile
-    "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/nvim";
     "meteor/config.json".source = dotfiles/.config/meteor/config.json;
+    "noctalia/settings.toml".source = dotfiles/.config/noctalia/settings.toml;
+
+    # Live symlinks, needed when the program wants to write files (nvim-pack, nwg-displays, etc)
+    "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/nvim";
+    "hypr/monitors.lua".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/hypr/monitors.lua";
+    "hypr/workspaces.lua".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/hypr/workspaces.lua";
   };
 
   # Home Manager can also manage your environment variables through
